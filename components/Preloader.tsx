@@ -35,13 +35,15 @@ export default function Preloader({
 
     // 1. Lock page scroll during preloader active phase
     useEffect(() => {
+        if (!visible) return;
+
         const originalStyle = document.body.style.overflow;
         document.body.style.overflow = "hidden";
 
         return () => {
             document.body.style.overflow = originalStyle;
         };
-    }, []);
+    }, [visible]);
 
     // 2. Smooth, real-world progress ticker with fallback safety
     useEffect(() => {
@@ -116,6 +118,7 @@ export default function Preloader({
             const tl = gsap.timeline({
                 delay: 0.8, // Increased delay: holds at 100% for a moment before snapping shut
                 onComplete: () => {
+                    document.body.style.overflow = "";
                     setVisible(false);
                     onComplete?.();
                 },
