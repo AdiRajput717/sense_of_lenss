@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef } from "react";
-import { Play, Volume2, Heart } from "lucide-react";
+import { Play, Volume2 } from "lucide-react";
 import { FaInstagram } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -31,19 +31,51 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 type Reel = {
-    thumbnail: string;
-    views: string;
+    link: string;
+    video: string;
     duration: string;
     caption: string;
 };
 
+// NOTE ON VIDEO SOURCES:
+// Instagram has no autoplay support for embedded reels (no autoplay
+// param like YouTube, and their embed iframe would also break the
+// drag-to-scroll marquee below). For real, silent, inline autoplay
+// you need to self-host the video files and point `video` at them —
+// e.g. drop your exported mp4s in /public/reels/ and reference them
+// as "/reels/reel-1.mp4". `link` still deep-links to the live
+// Instagram post so viewers can like/comment/follow.
 const rowOne: Reel[] = [
-    { thumbnail: "https://picsum.photos/seed/reel-1/450/800", views: "12.4k", duration: "0:34", caption: "Baraat on horseback, Udaipur" },
-    { thumbnail: "https://picsum.photos/seed/reel-2/450/800", views: "8.9k", duration: "0:21", caption: "Mehendi in slow motion" },
-    { thumbnail: "https://picsum.photos/seed/reel-3/450/800", views: "21.7k", duration: "0:47", caption: "First look, Coorg" },
-    { thumbnail: "https://picsum.photos/seed/reel-4/450/800", views: "6.2k", duration: "0:18", caption: "Behind the scenes, golden hour" },
-    { thumbnail: "https://picsum.photos/seed/reel-5/450/800", views: "15.1k", duration: "0:29", caption: "Reception entrance, Chennai" },
-    { thumbnail: "https://picsum.photos/seed/reel-6/450/800", views: "9.8k", duration: "0:40", caption: "Monsoon nikah, Lonavala" },
+    {
+        link: "https://www.instagram.com/reel/DYNDnf0MnYf/",
+        video: "/reels/reel-1.mp4",
+        duration: "0:34",
+        caption: "Baraat on horseback, Udaipur",
+    },
+    {
+        link: "https://www.instagram.com/reel/DYNCQOesGsY/",
+        video: "/reels/reel-2.mp4",
+        duration: "0:21",
+        caption: "Mehendi in slow motion",
+    },
+    {
+        link: "https://www.instagram.com/reel/DYMUQ2LiTQL/",
+        video: "/reels/reel-3.mp4",
+        duration: "0:47",
+        caption: "First look, Coorg",
+    },
+    {
+        link: "https://www.instagram.com/reel/DXqutULgivy/",
+        video: "/reels/reel-4.mp4",
+        duration: "0:18",
+        caption: "Behind the scenes, golden hour",
+    },
+    {
+        link: "https://www.instagram.com/reel/DU-FzCFE5iz/",
+        video: "/reels/reel-5.mp4",
+        duration: "0:29",
+        caption: "Reception entrance, Chennai",
+    },
 ];
 
 export default function InstagramReels() {
@@ -176,46 +208,46 @@ export default function InstagramReels() {
     const renderReel = (reel: Reel, key: string) => (
         <a
             key={key}
-            href="https://instagram.com"
+            href={reel.link}
             target="_blank"
             rel="noopener noreferrer"
             draggable={false}
-            className="group relative mx-2.5 block h-[300px] w-[168px] shrink-0 select-none overflow-hidden rounded-xl bg-[#e9e2d3] shadow-[0_15px_30px_-12px_rgba(43,36,32,0.4)] sm:h-[360px] sm:w-[202px]"
+            className="group relative mx-2.5 block h-[300px] w-[168px] shrink-0 select-none overflow-hidden rounded-xl bg-[#1c1713] shadow-[0_15px_30px_-12px_rgba(43,36,32,0.4)] sm:h-[360px] sm:w-[202px]"
         >
-            <img
-                src={reel.thumbnail}
-                alt={reel.caption}
+            {/* autoplay requires muted + playsInline for mobile browsers to allow it */}
+            <video
+                src={reel.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
                 draggable={false}
                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2B2420]/80 via-[#2B2420]/0 to-[#2B2420]/10" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2B2420]/80 via-[#2B2420]/0 to-[#2B2420]/10" />
 
-            {/* play icon, always visible — these are reels, not static posts */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            {/* since it's already playing, hovering shows a "tap to open" hint instead of a play button */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#2B2420] shadow-md">
                     <Play className="ml-0.5 h-4 w-4 fill-current" />
                 </span>
             </div>
 
             {/* duration badge */}
-            <span className="absolute right-2 top-2 rounded-full bg-black/50 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+            <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-black/50 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
                 {reel.duration}
             </span>
 
-            {/* views + caption */}
-            <div className="absolute inset-x-0 bottom-0 p-3">
+            {/* caption */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3">
                 <p className="font-serif line-clamp-2 text-xs italic text-[#F4F1EA] sm:text-[13px]">
                     {reel.caption}
                 </p>
-                <div className="mt-1.5 flex items-center gap-1 text-[#F4F1EA]/90">
-                    <Heart className="h-3 w-3 fill-current" />
-                    <span className="text-[11px] font-semibold">{reel.views}</span>
-                </div>
             </div>
 
-            {/* muted-sound icon, small realism touch */}
-            <span className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm">
+            {/* muted-sound icon — reflects reality since autoplay forces muted playback */}
+            <span className="pointer-events-none absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm">
                 <Volume2 className="h-3 w-3" />
             </span>
         </a>
@@ -238,12 +270,12 @@ export default function InstagramReels() {
                             Watch The Moments
                         </h2>
                         <p className="font-caption mt-2 text-2xl text-[#C9922E]">
-                            @vishal.photography
+                            @dreamstoryphotographyvks
                         </p>
                     </div>
 
                     <a
-                        href="https://instagram.com"
+                        href="https://instagram.com/dreamstoryphotographyvks"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rl-follow flex shrink-0 items-center gap-2 rounded-md bg-[#7C2331] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#661c28]"

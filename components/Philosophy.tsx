@@ -353,7 +353,7 @@ export default function Philosophy() {
               </p>
 
               <h2 className="font-display mt-1 text-2xl uppercase leading-none text-[#F4F1EA] sm:text-3xl">
-                What I Believe
+                What We Believe
               </h2>
             </div>
 

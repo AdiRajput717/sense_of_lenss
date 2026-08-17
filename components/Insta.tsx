@@ -143,7 +143,7 @@ export default function InstagramFeed() {
                         </h2>
 
                         <p className="ig-handle font-caption mt-2 text-2xl text-[#7C2331]">
-                            @vishal.photography
+                            @dreamstoryphotographyvks
                         </p>
                     </div>
 

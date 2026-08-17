@@ -69,9 +69,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Storytelling Wedding Photographer",
+  title: "Dream Story Photography",
   description:
-    "Marigold & Co. is an editorial wedding photography studio — candid, warm, and full of light.",
+    "Dream Story Photography VKs | Wedding Photographer & Films",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

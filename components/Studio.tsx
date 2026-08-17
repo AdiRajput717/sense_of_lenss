@@ -192,7 +192,7 @@ export default function TheStudio() {
                         The Studio
                     </p>
                     <h2 className="ts-heading font-display text-5xl uppercase leading-[0.95] text-[#2B2420] sm:text-6xl">
-                        Vishal, in his own words
+                        Vilas Khairnar, in his own words
                     </h2>
 
                     <div className="ts-copy mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-[#6b6156] sm:text-base">
@@ -211,7 +211,7 @@ export default function TheStudio() {
                     </div>
 
                     <p className="ts-signature font-caption mt-6 flex items-center gap-2 text-3xl text-[#7C2331]">
-                        — Vishal
+                        — Vilas
                         <span className="font-serif text-sm not-italic text-[#6b6156]">
                             , founder & lead photographer
                         </span>

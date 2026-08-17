@@ -173,14 +173,14 @@ export default function Enquire() {
                 className="flex items-center gap-3 text-[#F4F1EA] transition-colors hover:text-[#C9922E]"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[#C9922E]" />
-                <span className="text-white">hello@vishalphotography.com</span>
+                <span className="text-white">dreamstoryphotographyvks@gmail.com</span>
               </a>
               <a
                 href="tel:+919876543210"
                 className="flex items-center gap-3 text-[#F4F1EA] transition-colors hover:text-[#C9922E]"
               >
                 <Phone className="h-4 w-4 shrink-0 text-[#C9922E]" />
-                <span className="text-white">+91 98765 43210</span>
+                <span className="text-white">+91 9730179013</span>
               </a>
               <a
                 href="https://instagram.com"
@@ -189,7 +189,7 @@ export default function Enquire() {
                 className="flex items-center gap-3 text-[#F4F1EA] transition-colors hover:text-[#C9922E]"
               >
                 <FaInstagram className="h-4 w-4 shrink-0 text-[#C9922E]" />
-                <span className="text-white">@vishal.photography</span>
+                <span className="text-white">@dreamstoryphotographyvks</span>
               </a>
             </div>
           </div>

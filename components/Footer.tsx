@@ -129,7 +129,7 @@ export default function Footer() {
                     <div className="ft-col lg:col-span-4">
                         <p className="font-serif text-2xl text-[#F4F1EA]">
                             <span className="inline-block h-2 w-2 rounded-full bg-[#C9922E] align-middle" />{" "}
-                            Marigold <span className="text-[#C9922E]">&amp;</span> Co.
+                            Dream Story Photography <span className="text-[#C9922E]">&amp;</span> Co.
                         </p>
                         <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-[#F4F1EA]/60">
                             Storytelling wedding photography by Vishal — documenting real
@@ -192,7 +192,7 @@ export default function Footer() {
                                     className="flex items-center gap-2.5 text-[15px] text-[#F4F1EA]/75 transition-colors hover:text-[#F4F1EA]"
                                 >
                                     <Mail className="h-3.5 w-3.5 shrink-0 text-[#C9922E]" />
-                                    <span className="text-white">hello@vishalphotography.com</span>
+                                    <span className="text-white">@dreamstoryphotographyvks</span>
                                 </a>
                             </li>
                             <li>
@@ -212,7 +212,7 @@ export default function Footer() {
                                     className="flex items-center gap-2.5 text-[15px] text-[#F4F1EA]/75 transition-colors hover:text-[#F4F1EA]"
                                 >
                                     <FaInstagram className="h-3.5 w-3.5 shrink-0 text-[#C9922E]" />
-                                    <span className="text-white">@vishal.photography</span>
+                                    <span className="text-white">@dreamstoryphotographyvks</span>
                                 </a>
                             </li>
                         </ul>

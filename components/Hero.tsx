@@ -168,9 +168,9 @@ export default function Hero() {
 
         {/* Headline */}
         <h1 className="hero-h1 reveal-up uppercase text-ink leading-[0.94] tracking-[-0.01em]"
-          style={{ fontSize: "clamp(2.6rem, 9vw, 8.2rem)", fontFamily: "var(--font-headline)" }}
+          style={{ fontSize: "clamp(2.6rem, 9vw, 6.2rem)", fontFamily: "var(--font-headline)" }}
         >
-          VISHAL PHOTOGRAPHY
+          Dream Story Photography
           <span
             className="inline-flex items-center justify-center bg-ink text-ivory rounded-full align-middle select-none ml-2"
             style={{
@@ -187,7 +187,7 @@ export default function Hero() {
 
         {/* Tagline */}
         <p className="hero-tagline reveal-up font-body text-[1.05rem] text-ink-soft mt-[20px] mb-10" style={{ marginTop: '20px' }}>
-          Storytelling Wedding Photographer.
+          Wedding Photographer & Films
         </p>
 
         {/* CTA Buttons */}
