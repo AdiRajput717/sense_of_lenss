@@ -192,7 +192,7 @@ export default function TheStudio() {
                         The Studio
                     </p>
                     <h2 className="ts-heading font-display text-5xl uppercase leading-[0.95] text-[#2B2420] sm:text-6xl">
-                        Vilas Khairnar, in his own words
+                        Sense Of Lenss Photography, in his own words
                     </h2>
 
                     <div className="ts-copy mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-[#6b6156] sm:text-base">

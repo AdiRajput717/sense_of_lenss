@@ -173,7 +173,7 @@ export default function Enquire() {
                 className="flex items-center gap-3 text-[#F4F1EA] transition-colors hover:text-[#C9922E]"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[#C9922E]" />
-                <span className="text-white">dreamstoryphotographyvks@gmail.com</span>
+                <span className="text-white"><s></s>ense_of_lenss_photography@gmail.com</span>
               </a>
               <a
                 href="tel:+919876543210"
@@ -189,7 +189,7 @@ export default function Enquire() {
                 className="flex items-center gap-3 text-[#F4F1EA] transition-colors hover:text-[#C9922E]"
               >
                 <FaInstagram className="h-4 w-4 shrink-0 text-[#C9922E]" />
-                <span className="text-white">@dreamstoryphotographyvks</span>
+                <span className="text-white">@sense_of_lenss</span>
               </a>
             </div>
           </div>

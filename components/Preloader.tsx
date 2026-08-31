@@ -16,9 +16,9 @@ type PreloaderProps = {
 };
 
 export default function Preloader({
-    minDuration = 3000, // Increased from 1800 to 3000 for a longer display
+    minDuration = 1500,
     onComplete,
-    brandName = "Dream Story Photography",
+    brandName = "Sense_Of_Lenss",
     tagline = "developing your story...",
 }: PreloaderProps) {
     const [progress, setProgress] = useState(0);
@@ -116,7 +116,7 @@ export default function Preloader({
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
-                delay: 0.8, // Increased delay: holds at 100% for a moment before snapping shut
+                delay: 0.3,
                 onComplete: () => {
                     document.body.style.overflow = "";
                     setVisible(false);

@@ -4,10 +4,26 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const polaroidImages = [
-  { src: "https://picsum.photos/seed/vishal-p1/200/220", className: "hp-1", depth: 0.5 },
-  { src: "https://picsum.photos/seed/vishal-p2/200/240", className: "hp-2", depth: 0.8 },
-  { src: "https://picsum.photos/seed/vishal-p3/200/220", className: "hp-3", depth: 0.6 },
-  { src: "https://picsum.photos/seed/vishal-p4/200/240", className: "hp-4", depth: 0.9 },
+  {
+    src: "/images/services/1.jpg",
+    className: "hp-1",
+    depth: 0.5,
+  },
+  {
+    src: "/images/services/2.jpg",
+    className: "hp-2",
+    depth: 0.8,
+  },
+  {
+    src: "/images/services/3.jpg",
+    className: "hp-3",
+    depth: 0.6,
+  },
+  {
+    src: "/images/services/4.jpg",
+    className: "hp-4",
+    depth: 0.9,
+  },
 ];
 
 export default function Hero() {
@@ -17,26 +33,67 @@ export default function Hero() {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
     const heroDecor = ".h-polaroid, .hero-camera";
 
+    /* ========================================================
+       REDUCED MOTION
+       ======================================================== */
+
     if (reduceMotion) {
-      gsap.set(".reveal-up", { opacity: 1, y: 0 });
-      gsap.set(heroDecor, { opacity: 1 });
+      gsap.set(".reveal-up", {
+        opacity: 1,
+        y: 0,
+      });
+
+      gsap.set(heroDecor, {
+        opacity: 1,
+      });
+
       return;
     }
 
-    // Hero reveal timeline
+    /* ========================================================
+       HERO REVEAL
+       ======================================================== */
+
     const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
+      defaults: {
+        ease: "power3.out",
+      },
       delay: 0.15,
     });
 
-    tl.to(".hero-h1", { opacity: 1, y: 0, duration: 0.9 })
-      .to(".hero-tagline", { opacity: 1, y: 0, duration: 0.8 }, "-=0.55")
-      .to(".hero-actions", { opacity: 1, y: 0, duration: 0.8 }, "-=0.6")
+    tl.to(".hero-h1", {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+    })
+      .to(
+        ".hero-tagline",
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+        },
+        "-=0.55"
+      )
+      .to(
+        ".hero-actions",
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+        },
+        "-=0.6"
+      )
       .fromTo(
         heroDecor,
-        { opacity: 0, y: 30, scale: 0.85 },
+        {
+          opacity: 0,
+          y: 30,
+          scale: 0.85,
+        },
         {
           opacity: 1,
           y: 0,
@@ -48,131 +105,264 @@ export default function Hero() {
         "-=1"
       );
 
-    // Idle float loop
+    /* ========================================================
+       IDLE FLOAT
+       ======================================================== */
+
     const floatTweens: gsap.core.Tween[] = [];
-    gsap.utils.toArray<HTMLElement>(heroDecor).forEach((p, i) => {
-      const tw = gsap.to(p, {
-        y: "+=12",
-        duration: 2.6 + i * 0.35,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: i * 0.25,
-      });
-      floatTweens.push(tw);
-    });
 
-    // Mouse parallax
-    const section = sectionRef.current;
-    let mouseMoveHandler: ((e: MouseEvent) => void) | null = null;
-
-    if (section && window.matchMedia("(hover:hover)").matches) {
-      mouseMoveHandler = (e: MouseEvent) => {
-        const cx = window.innerWidth / 2;
-        const dx = (e.clientX - cx) / cx;
-        gsap.utils.toArray<HTMLElement>(heroDecor).forEach((p) => {
-          const depth = parseFloat(p.dataset.depth || "0.5");
-          gsap.to(p, {
-            x: dx * 16 * depth,
-            duration: 0.6,
-            ease: "power2.out",
-          });
+    gsap
+      .utils
+      .toArray<HTMLElement>(heroDecor)
+      .forEach((element, index) => {
+        const tween = gsap.to(element, {
+          y: "+=12",
+          duration: 2.6 + index * 0.35,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: index * 0.25,
         });
+
+        floatTweens.push(tween);
+      });
+
+    /* ========================================================
+       MOUSE PARALLAX
+       ======================================================== */
+
+    const section = sectionRef.current;
+
+    let mouseMoveHandler:
+      | ((event: MouseEvent) => void)
+      | null = null;
+
+    if (
+      section &&
+      window.matchMedia("(hover: hover)").matches
+    ) {
+      mouseMoveHandler = (event: MouseEvent) => {
+        const centerX = window.innerWidth / 2;
+
+        const deltaX =
+          (event.clientX - centerX) / centerX;
+
+        gsap
+          .utils
+          .toArray<HTMLElement>(heroDecor)
+          .forEach((element) => {
+            const depth = parseFloat(
+              element.dataset.depth || "0.5"
+            );
+
+            gsap.to(element, {
+              x: deltaX * 16 * depth,
+              duration: 0.6,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          });
       };
-      section.addEventListener("mousemove", mouseMoveHandler);
+
+      section.addEventListener(
+        "mousemove",
+        mouseMoveHandler
+      );
     }
+
+    /* ========================================================
+       CLEANUP
+       ======================================================== */
 
     return () => {
       tl.kill();
-      floatTweens.forEach((tw) => tw.kill());
+
+      floatTweens.forEach((tween) => {
+        tween.kill();
+      });
+
       if (section && mouseMoveHandler) {
-        section.removeEventListener("mousemove", mouseMoveHandler);
+        section.removeEventListener(
+          "mousemove",
+          mouseMoveHandler
+        );
       }
+
+      gsap.killTweensOf(heroDecor);
     };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative flex items-center justify-center overflow-hidden min-h-[90svh] max-md:min-h-[45svh]"
+      id="top"
+      className="
+        relative
+        flex
+        items-center
+        justify-center
+        overflow-hidden
+        min-h-[90svh]
+        max-md:min-h-[45svh]
+      "
       style={{
         padding: "85px var(--edge) 50px",
       }}
-      id="top"
     >
-      <div className="relative z-3 mx-auto text-center" style={{ maxWidth: "1106px" }}>
-        {/* Floating Polaroids + Camera */}
+      <div
+        className="relative z-3 mx-auto text-center"
+        style={{
+          maxWidth: "1175px",
+        }}
+      >
+        {/* ====================================================
+            FLOATING POLAROIDS + CAMERA
+            ==================================================== */}
+
         <div className="hero-polaroids relative h-0">
-          {/* Polaroid 1 */}
+
+          {/* Polaroid 1 — upper left */}
           <figure
             className="h-polaroid hp-1"
             data-depth="0.5"
-            style={{ top: "-168px", left: "2%", transform: "rotate(-14deg)" }}
           >
-            <img src={polaroidImages[0].src} alt="" />
+            <img
+              src={polaroidImages[0].src}
+              alt=""
+              draggable={false}
+            />
           </figure>
 
-          {/* Polaroid 2 */}
+          {/* Polaroid 2 — upper center */}
           <figure
             className="h-polaroid hp-2"
             data-depth="0.8"
-            style={{
-              top: "-158px",
-              left: "41%",
-              width: "92px",
-              transform: "rotate(-9deg)",
-            }}
           >
-            <img src={polaroidImages[1].src} alt="" />
+            <img
+              src={polaroidImages[1].src}
+              alt=""
+              draggable={false}
+            />
           </figure>
 
-          {/* Camera SVG */}
+          {/* Camera */}
           <span
-            className="hero-camera absolute z-4"
+            className="hero-camera"
             data-depth="0.3"
-            style={{ top: "-90px", right: "29%", transform: "rotate(6deg)" }}
+            aria-hidden="true"
           >
-            <svg viewBox="0 0 64 48" width="52" height="40">
-              <rect x="1" y="10" width="62" height="36" rx="4" fill="#161616" />
-              <rect x="20" y="2" width="18" height="10" rx="2" fill="#161616" />
-              <circle cx="32" cy="29" r="13" fill="#FAF6EE" />
-              <circle cx="32" cy="29" r="9" fill="#161616" />
-              <circle cx="32" cy="29" r="4" fill="#4A4038" />
-              <circle cx="53" cy="18" r="2.4" fill="#FAF6EE" />
+            <svg
+              viewBox="0 0 64 48"
+              width="52"
+              height="40"
+              role="presentation"
+            >
+              <rect
+                x="1"
+                y="10"
+                width="62"
+                height="36"
+                rx="4"
+                fill="#161616"
+              />
+
+              <rect
+                x="20"
+                y="2"
+                width="18"
+                height="10"
+                rx="2"
+                fill="#161616"
+              />
+
+              <circle
+                cx="32"
+                cy="29"
+                r="13"
+                fill="#FAF6EE"
+              />
+
+              <circle
+                cx="32"
+                cy="29"
+                r="9"
+                fill="#161616"
+              />
+
+              <circle
+                cx="32"
+                cy="29"
+                r="4"
+                fill="#4A4038"
+              />
+
+              <circle
+                cx="53"
+                cy="18"
+                r="2.4"
+                fill="#FAF6EE"
+              />
             </svg>
           </span>
 
-          {/* Polaroid 3 */}
+          {/* Polaroid 3 — lower left / center */}
           <figure
             className="h-polaroid hp-3"
             data-depth="0.6"
-            style={{
-              top: "90px",
-              left: "22%",
-              width: "96px",
-              transform: "rotate(-9deg)",
-            }}
           >
-            <img src={polaroidImages[2].src} alt="" />
+            <img
+              src={polaroidImages[2].src}
+              alt=""
+              draggable={false}
+            />
           </figure>
 
-          {/* Polaroid 4 */}
+          {/* Polaroid 4 — upper right */}
           <figure
             className="h-polaroid hp-4"
             data-depth="0.9"
-            style={{ top: "-118px", right: "3%", transform: "rotate(9deg)" }}
           >
-            <img src={polaroidImages[3].src} alt="" />
+            <img
+              src={polaroidImages[3].src}
+              alt=""
+              draggable={false}
+            />
           </figure>
+
         </div>
 
-        {/* Headline */}
-        <h1 className="hero-h1 reveal-up uppercase text-ink leading-[0.94] tracking-[-0.01em]"
-          style={{ fontSize: "clamp(2.6rem, 9vw, 6.2rem)", fontFamily: "var(--font-headline)" }}
+        {/* ====================================================
+            HEADLINE
+            ==================================================== */}
+
+        <h1
+          className="
+            hero-h1
+            reveal-up
+            uppercase
+            text-ink
+            leading-[0.94]
+            tracking-[-0.01em]
+          "
+          style={{
+            fontSize: "clamp(2.6rem, 9vw, 6.2rem)",
+            fontFamily: "var(--font-headline)",
+          }}
         >
-          Dream Story Photography
+          Sense Of Lenss Photography
+
           <span
-            className="inline-flex items-center justify-center bg-ink text-ivory rounded-full align-middle select-none ml-2"
+            className="
+              inline-flex
+              items-center
+              justify-center
+              bg-ink
+              text-ivory
+              rounded-full
+              align-middle
+              select-none
+              ml-2
+            "
             style={{
               width: "0.64em",
               height: "0.64em",
@@ -181,34 +371,105 @@ export default function Hero() {
               transform: "translateY(-0.1em)",
             }}
           >
-            <span className="font-sans font-bold text-[0.62em] leading-none">R</span>
+            <span
+              className="
+                font-sans
+                font-bold
+                text-[0.62em]
+                leading-none
+              "
+            >
+              R
+            </span>
           </span>
         </h1>
 
-        {/* Tagline */}
-        <p className="hero-tagline reveal-up font-body text-[1.05rem] text-ink-soft mt-[20px] mb-10" style={{ marginTop: '20px' }}>
+        {/* ====================================================
+            TAGLINE
+            ==================================================== */}
+
+        <p
+          className="
+            hero-tagline
+            reveal-up
+            font-body
+            text-[1.05rem]
+            text-ink-soft
+            mt-[20px]
+            mb-10
+          "
+          style={{
+            marginTop: "20px",
+          }}
+        >
           Wedding Photographer & Films
         </p>
 
-        {/* CTA Buttons */}
-        <div className="hero-actions reveal-up pt-7 flex gap-4 justify-center flex-wrap">
+        {/* ====================================================
+            CTA BUTTONS
+            ==================================================== */}
+
+        <div
+          className="
+            hero-actions
+            reveal-up
+            pt-7
+            flex
+            gap-4
+            justify-center
+            flex-wrap
+          "
+        >
           <a
             href="#portfolio"
-            className="font-body text-[0.82rem] font-medium tracking-[0.03em] px-7 py-[15px] rounded-[2px] inline-block transition-all duration-250 ease-in-out bg-maroon text-white hover:bg-maroon-deep"
+            className="
+              font-body
+              text-[0.82rem]
+              font-medium
+              tracking-[0.03em]
+              px-7
+              py-[15px]
+              rounded-[2px]
+              inline-block
+              transition-all
+              duration-250
+              ease-in-out
+              bg-maroon
+              text-white
+              hover:bg-maroon-deep
+            "
             style={{
               color: "ivory",
             }}
           >
             View Weddings
           </a>
+
           <a
             href="#enquire"
-            className="font-body text-[0.82rem] font-medium tracking-[0.03em] px-7 py-[15px] rounded-[2px] inline-block transition-all duration-250 ease-in-out border border-ink-soft text-ink hover:border-ink hover:bg-ink/4"
+            className="
+              font-body
+              text-[0.82rem]
+              font-medium
+              tracking-[0.03em]
+              px-7
+              py-[15px]
+              rounded-[2px]
+              inline-block
+              transition-all
+              duration-250
+              ease-in-out
+              border
+              border-ink-soft
+              text-ink
+              hover:border-ink
+              hover:bg-ink/4
+            "
           >
             Plan Your Date
           </a>
         </div>
       </div>
-    </section >
+    </section>
   );
 }

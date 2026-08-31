@@ -47,31 +47,31 @@ type Reel = {
 // Instagram post so viewers can like/comment/follow.
 const rowOne: Reel[] = [
     {
-        link: "https://www.instagram.com/reel/DYNDnf0MnYf/",
+        link: "https://www.instagram.com/sense_of_lenss/reels/",
         video: "/reels/reel-1.mp4",
         duration: "0:34",
         caption: "Baraat on horseback, Udaipur",
     },
     {
-        link: "https://www.instagram.com/reel/DYNCQOesGsY/",
+        link: "https://www.instagram.com/sense_of_lenss/reels/",
         video: "/reels/reel-2.mp4",
         duration: "0:21",
         caption: "Mehendi in slow motion",
     },
     {
-        link: "https://www.instagram.com/reel/DYMUQ2LiTQL/",
+        link: "https://www.instagram.com/sense_of_lenss/reels/",
         video: "/reels/reel-3.mp4",
         duration: "0:47",
         caption: "First look, Coorg",
     },
     {
-        link: "https://www.instagram.com/reel/DXqutULgivy/",
+        link: "https://www.instagram.com/sense_of_lenss/reels/",
         video: "/reels/reel-4.mp4",
         duration: "0:18",
         caption: "Behind the scenes, golden hour",
     },
     {
-        link: "https://www.instagram.com/reel/DU-FzCFE5iz/",
+        link: "https://www.instagram.com/sense_of_lenss/reels/",
         video: "/reels/reel-5.mp4",
         duration: "0:29",
         caption: "Reception entrance, Chennai",
@@ -270,12 +270,12 @@ export default function InstagramReels() {
                             Watch The Moments
                         </h2>
                         <p className="font-caption mt-2 text-2xl text-[#C9922E]">
-                            @dreamstoryphotographyvks
+                            @sense_of_lenss
                         </p>
                     </div>
 
                     <a
-                        href="https://instagram.com/dreamstoryphotographyvks"
+                        href="https://www.instagram.com/sense_of_lenss/reels/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rl-follow flex shrink-0 items-center gap-2 rounded-md bg-[#7C2331] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#661c28]"
